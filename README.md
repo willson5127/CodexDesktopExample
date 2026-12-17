@@ -63,7 +63,15 @@ Set-Location CodexDesktopExample
 
 ## 設定本地服務憑證
 
-腳本已納入版本控制，clone 後可直接使用。以下指令皆在本儲存庫根目錄執行，不需要系統管理員權限。
+腳本已納入版本控制，clone 後即可依下列步驟使用。以下指令皆在本儲存庫根目錄執行，不需要系統管理員權限。
+
+執行憑證設定腳本前，先在同一個 PowerShell 視窗執行以下指令，允許執行本機腳本；若出現確認提示，請輸入 `Y`：
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+```
+
+此設定只對目前 PowerShell 工作階段有效，關閉視窗後即失效；開啟新視窗時須重新執行，不會永久變更使用者或系統的執行原則。若仍因執行原則而被阻擋，可執行 `Get-ExecutionPolicy -List` 檢查；群組原則的限制須由管理員確認處理。
 
 建議為 AI 建立專用服務帳號，並為每個服務分別產生一組不含連字號（`-`）的 UUID 作為密碼。可由您在本機 PowerShell 執行以下指令，將產生的 32 字元密碼直接複製到剪貼簿，不在終端顯示：
 
